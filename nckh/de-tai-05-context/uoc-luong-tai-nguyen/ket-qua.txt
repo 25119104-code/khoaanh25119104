@@ -1,0 +1,14 @@
+== top_mac1 (đặt-đi dây được)
+	                 ALU:      44/    864     5%
+	                 DFF:      40/    864     4%
+	                LUT4:     393/   1152    34%
+   Max frequency for clock 'u.clk': 56.29 MHz (PASS at 27.00 MHz)
+== top_tt (đặt-đi dây được)
+	                 ALU:      86/    864     9%
+	                 DFF:      85/    864     9%
+	                LUT4:     174/   1152    15%
+   Max frequency for clock 'u.clk': 121.82 MHz (PASS at 27.00 MHz)
+== top_mac9 (KHÔNG đặt-đi dây được)
+	                 ALU:     210/    864    24%
+	                 DFF:     112/    864    12%
+	                LUT4:    3625/   1152   314%

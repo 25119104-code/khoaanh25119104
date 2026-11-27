@@ -15,8 +15,12 @@
   (03/11). RTL + mô phỏng làm trên Mac bằng Icarus Verilog/Verilator; synthesis/nạp board dùng máy x86 hoặc Docker.
   Phương án đầy đủ: mục 5 của `reports/report-dot2-tuan01-20261104.md`.
 - **Công cụ RTL đã cài (10/11):** Icarus Verilog 13 + Surfer 0.7 (brew). Chạy bài: `./chay.sh <thư mục bài>` trong
-  `rtl/bai-tap-nhap-mon/`. Chưa cài Yosys. **Đang là prelab, chưa vào lab: mọi việc làm trên máy cá nhân**, không có
-  máy lab để cài Vivado. Mua SSD ngoài / Docker Vivado: **hoãn**, chờ Thầy cho biết khi nào bắt buộc cần Vivado.
+  `rtl/bai-tap-nhap-mon/`. Yosys chưa cài, chỉ cần cho `tools/kiem_latch.sh` (`brew install yosys`, không bắt buộc).
+  **Đang là prelab, chưa vào lab: mọi việc làm trên máy cá nhân**, không có máy lab để cài Vivado. Mua SSD ngoài /
+  Docker Vivado: **hoãn**, chờ Thầy cho biết khi nào bắt buộc cần Vivado.
+- **Kit Gowin (NCKH, Tang Nano 1K) không cần Vivado:** Gowin EDA bản Education có macOS (từ V1.9.10.03, 11/2024), hoặc
+  mã nguồn mở `pip install yowasp-yosys yowasp-nextpnr-himbaechel-gowin apycula` + `brew install openfpgaloader`
+  (board `tangnano1k`). Chuỗi mã nguồn mở đã chạy được cho GW1NZ-1 (27/11).
 
 ## Thầy đã chốt — đừng hỏi lại, đừng làm ngược
 1. **Chưa cần tối ưu accuracy.** Không có ngưỡng phải đạt. 98,82% là chấp nhận được.
@@ -38,11 +42,12 @@ Gốc có 13 file `.py` + roadmap v3 + `.gitignore`. Còn lại nằm trong thư
 | `params/` | `weights.txt` (4.968) + `biases.txt` (50) + README bảng offset — **sinh tự động, không sửa tay** |
 | `golden/` | Ảnh mẫu + đầu ra PyTorch từng lớp + logit cả test set — chuẩn để so Python/C |
 | `golden_c/` | **Golden model C float32** `golden_model.c` + **int8** `golden_int8.c` + README. File chạy được không commit |
-| `docs/` | slide + 2 file Word nộp Thầy + ghi chú gặp Thầy + `tong-hop-video-thay.md` + **`on-tap-flow-7-buoc.md`** (tài liệu ôn theo slide 7 bước, 11 bài tính tay) + **`on-tap-int8-ptq-qat-c.md`** (ôn PTQ/QAT/golden C int8, có tự kiểm + đáp án) + file này. `tien-do-on-tap.md` chỉ có trong Project |
+| `docs/` | slide + 2 file Word nộp Thầy + ghi chú gặp Thầy + `tong-hop-video-thay.md` + **`on-tap-flow-7-buoc.md`** (tài liệu ôn theo slide 7 bước, 11 bài tính tay) + **`on-tap-int8-ptq-qat-c.md`** (ôn PTQ/QAT/golden C int8, có tự kiểm + đáp án) + `chep-tay-int8-muc1-4.md`, `chep-tay-int8-muc5-7.md` (bản chép tay INT8) + `thuat-ngu.md` + `tra-loi-15-cau-muc9.md` + file này. `tien-do-on-tap.md` chỉ có trong Project |
 | `operators/` | README index + 6 file operator (công thức, mã giả, bẫy port C) |
 | `PDF/` | Bản in của `operators/*.md`, sinh bằng `tools/xuat_pdf.py` — sửa `.md` rồi chạy lại |
 | `reports/` | report tuần 1–6 (đợt 1) + đợt 2 tuần 1 (`report-dot2-tuan01-20261104.md`) |
-| `rtl/bai-tap-nhap-mon/` | 10 bài nhập môn Verilog Thầy giao 07/11. Mỗi bài 1 thư mục: RTL, testbench tự kiểm PASS/FAIL, `report.md`, `song.png`. `chay.sh` + `tools/ve_song.py` (VCD → PNG). `sim`, `*.vcd` không commit |
+| `rtl/bai-tap-nhap-mon/` | 10 bài nhập môn Verilog Thầy giao 07/11, **xong cả 10 (27/11)**. Mỗi bài 1 thư mục: RTL, testbench tự kiểm PASS/FAIL, `report.md` (có câu tự kiểm + đáp án), `song.png`. `chay.sh` + `tools/ve_song.py` (VCD → PNG) + `tools/kiem_dot_bien.py` (cài lỗi vào bản sao RTL, testbench phải FAIL: 14/14) + `tools/kiem_latch.sh` (Yosys: latch, số FF). `sim`, `*.vcd` không commit |
+| `nckh/de-tai-05-context/` | **NCKH SV 2027, đề tài 5** (user làm chủ nhiệm): tài liệu chuẩn bị gặp Thầy 28/11, sơ đồ khối, `tinh_kha_thi.py`, tài liệu tham khảo, đo tài nguyên GW1NZ-1. Không lưu thông tin cá nhân |
 | `study/` | bài tập tự luyện + script khảo sát, KHÔNG nộp |
 | `tools/` | `xuat_pdf.py` — sinh PDF từ `operators/*.md` |
 | `archive/`, `audio/`, `data/` | roadmap cũ, file NotebookLM, MNIST |
@@ -72,7 +77,7 @@ vào `sys.path` + `os.chdir` nên chạy ở đâu cũng được. Comment và c
 | `study/kiem_tra_tinh_tay.py` | Đáp án 11 bài tính tay của `docs/on-tap-flow-7-buoc.md` |
 | `study/tra-cuu-smallcnn.xlsx` | Excel tra cứu 1 điểm mọi lớp: địa chỉ in/w, dòng trong file txt, acc cộng dồn, so PyTorch |
 
-## Trạng thái (cập nhật 10/11/2026)
+## Trạng thái (cập nhật 27/11/2026)
 - **Kiến trúc đã CHỐT: `SmallCNN` — 5.018 params, test acc 98,82%.** (DigitCNN cũ: 206.922
   params, 99,05% — giữ làm mốc. Giảm 41,2 lần.)
 - Phase 1 ✅ validation set 50k/10k/10k, checkpoint theo best val acc.
@@ -99,17 +104,27 @@ vào `sys.path` + `os.chdir` nên chạy ở đâu cũng được. Comment và c
 - ✅ `study/tra-cuu-smallcnn.xlsx` — tra cứu 1 điểm conv1/conv2/conv3/maxpool/fc + argmax bằng số thật,
   có số dòng trong file txt; khớp PyTorch. Dùng để tự kiểm bài tính tay.
 - Đợt 2 bắt đầu 01/11. Báo cáo 04/11: `reports/report-dot2-tuan01-20261104.md`.
-- ✅ **GitHub đã đồng bộ (10/11)**: commit `fd4666a` (INT8, golden C int8, report, Bài 1) + `e1848b7`. Repo sạch.
-- **Đang ở: phần Vi mạch (IC).** 07/11 Thầy giao 10 bài nhập môn Verilog, deadline ≤ 1 tuần, mỗi bài có report +
-  "học được gì", **làm chậm, hiểu rõ rồi mới qua bài mới**. ✅ Bài 1 PASS 8/8 (chạy trên Mac 10/11); chờ user trả lời
-  4 câu tự kiểm rồi mới qua Bài 2.
+- **GitHub:** đồng bộ tới `f2a32b2` (tài liệu chép tay INT8, làm tròn `floor(x + 0,5)`). 27/11 có thêm 10 bài RTL,
+  `nckh/` và bản instructions này; lệnh commit đã đưa user tự chạy → kiểm lại bằng `git log` trước khi báo "đã đồng bộ".
+- **Phần Vi mạch (IC):** ✅ **xong 10 bài nhập môn Verilog (27/11)**, chạy lại trên Mac ra PASS hết:
+  Bài 1 8/8 · Bài 2 8/8 · Bài 3 72/72 · Bài 4 2.060/2.060 · Bài 5 308/308 · Bài 6 8/8 · Bài 7 85/85 · Bài 8 55/55 byte ·
+  Bài 9 1.033/1.033 · Bài 10 bắt 4/4 đột biến. Kiểm testbench bằng đột biến: 14/14 lỗi bị bắt. 0 latch.
+  Bài 2–10 làm dồn một lượt (user chọn, 27/11) vì cần dồn sức cho NCKH → **user còn phải tự đọc report, trả lời câu
+  tự kiểm từng bài** trước khi báo cáo Thầy. Đề chi tiết từng bài chọn theo tên bài (repo chưa có đề gốc của Thầy).
+- **NCKH SV 2027 (đề tài 5, chủ nhiệm):** "Thiết kế và thử nghiệm bộ mô tả lớp CNN (context) trên FPGA", GVHD ThS. Huỳnh
+  Hoàng Hà, thành viên Trần Xuân Minh, Nguyễn Thành Vinh. Thầy soạn thuyết minh; 25/11 Thầy bảo **giữ nguyên thuyết minh**,
+  gặp để giải thích. 26/11 đã điền link đăng ký của Khoa (dòng 155). **Hồ sơ giấy + file thuyết minh nộp Khoa trước
+  01/12.** Kit dự kiến Tang Nano 1K (GW1NZ-1: 1.152 LUT4, 864 FF, 4 BSRAM, **không có DSP**, chỉ USB-JTAG). Đo thật:
+  1 MAC int8 = 393 LUT4 (34%), 9 MAC = 3.625 LUT4 (314%, không vừa). **Datapath dùng chung cần acc 24 bit**
+  (IC ≤ 16: 144 tích cần 23 bit + bias); con số 20 bit của MNIST chỉ đúng với trọng số thật. Đề xuất hướng A
+  (thanh ghi cấu hình, 1 MAC, context A→B) rồi B (chuỗi context + nạp ngầm). Chi tiết: `nckh/de-tai-05-context/chuan-bi-gap-thay-20261128.md`.
+- **pidantuan.com:** Thầy dặn **"tăng point thôi, chưa tải"** → chỉ check-in, không đăng yêu cầu tải.
 - 09/11 Thầy nhắn (cả nhóm): chuyển INT8 bằng PTQ rồi QAT + PPTX ý nghĩa và kết quả + đồng bộ GitHub → **đã có đủ**
   (slide nộp: `docs/slide-quantization-tuan06.pptx`; slide 9–10 hơi cũ, user chọn không làm PPTX mới, ôn bằng chép tay).
-- Gặp Thầy dự kiến tuần sau (16/11 trở đi), lịch chưa chốt.
-- **Lịch học tuần 10–15/11:** T3 Bài 1 + ôn INT8 mục 1–4 + đọc `ptq_int8.py`; T4 ôn mục 5–7 + `qat.py` +
-  `golden_int8.c`; T5 Bài 2–3; T6 Bài 4–5; T7 Bài 6–7; CN Bài 8–10.
-- Chưa làm: RTL cho CNN (sau 10 bài, bắt đầu từ khối requantize); QAT nhiều seed + đối chứng QAT (từ tuần 6);
-  cập nhật Word bước 3 với phần int8.
+- **Lịch gặp Thầy:** T2 13h D304B · T5 13h D302B · T7 13h D302B. Gặp **T7 28/11, 13h00, D302B**: báo cáo 10 bài RTL +
+  trao đổi sơ bộ đề tài 5.
+- Chưa làm: RTL cho CNN (sau 10 bài, bắt đầu từ khối requantize; có thể gộp với đề tài 5 nếu Thầy chọn hướng C);
+  QAT nhiều seed + đối chứng QAT (từ tuần 6); cập nhật Word bước 3 với phần int8.
 
 ## Đường inference — chỉ 6 operator
 
@@ -157,6 +172,7 @@ Conv chiếm 95% tính toán nhưng 71% params; `fc` ngược lại (0,3% / 29%)
 - **Accumulator 20 bit có dấu đủ cho MỌI ảnh** (chặn trên tính từ trọng số thật). Đo trên test: 17–19 bit.
 - **acc × M0 cần 51 bit** (20 + 31). M0 15 bit cho val bằng 31 bit (thí nghiệm D) → vừa 1 DSP48 (25 × 18).
 - **Dịch phải số âm:** Python `>>` và Verilog `>>>` là floor; C `>>` trên số âm là implementation-defined, C `/` làm tròn về 0.
+- **Một quy tắc làm tròn cho cả project: `floor(x + 0,5)`**, không dùng `round`, `np.round`, `torch.round`.
 - **Golden C / RTL phải đọc tham số từ `params_int8/`**, không tự tính lại scale/M0: calibrate lại khác máy lệch M0.
   Cần sinh lại tham chiếu thì dùng `python ptq_int8.py --chi-tham-chieu`.
 
@@ -186,7 +202,10 @@ bước vẫn nên chốt khi gặp lần tới.
 8. Các câu tuần 6 (per-tensor/per-channel, ReLU gộp, đầu vào `uint8`, bề rộng M0, bỏ Model Composer) — chưa ghi nhận câu trả lời.
 9. **Phần IC tới bước nào thì bắt buộc phải có Vivado** (tổng hợp, timing, nạp board)? Giai đoạn này là **prelab,
    chưa vào lab** → chỉ có máy cá nhân. Nếu bắt buộc thì phương án là Docker + SSD ngoài (APFS, ≥ 256 GB, nên 500 GB)
-   hoặc mượn máy x86 của bạn. Hỏi buổi gặp tới, cùng với câu 4 (board).
+   hoặc mượn máy x86 của bạn. Hỏi buổi gặp tới, cùng với câu 4 (board). Nếu board là Gowin thì không cần Vivado.
+10. **NCKH đề tài 5** (đủ 9 câu ở mục 7 của `nckh/de-tai-05-context/chuan-bi-gap-thay-20261128.md`): kit 1K hay 9K;
+   1 MAC song song hay dịch-cộng; requantize chỉ dịch hay giữ M0; nạp context qua UART hay BSRAM; lịch thật (thuyết minh
+   12 tháng, Thầy nói 1–2 tháng); chia việc với Minh, Vinh; GVHD đang đứng 9 đề tài, Khoa giới hạn 4.
 
 ## Cách Claude hỗ trợ
 1. Xác định đang ở phase nào theo v3 trước khi trả lời.
@@ -205,12 +224,15 @@ bước vẫn nên chốt khi gặp lần tới.
     bản Word lệch nhau vì việc này. Không chạy hai phiên Claude song song trên cùng repo.
 11. Code và tài liệu viết **tiếng Việt có dấu** — kể cả comment, chuỗi in, README sinh tự động.
 12. Không để lại `.git/index.lock` — chỉ chạy `git --no-optional-locks status`, không tự commit.
-13. **Bài tập RTL — nhịp mỗi bài:** user lập bảng chân trị / sơ đồ trạng thái trước → Claude viết RTL + testbench tự
-    kiểm (bảng mong đợi viết tay theo đề, không chép biểu thức của mạch) → user chạy `chay.sh` trên Mac → user trả lời
-    câu tự kiểm → commit. **Không làm nhiều bài một lượt** (yêu cầu của Thầy: hiểu rõ rồi mới qua bài mới).
+13. **RTL — nhịp mỗi khối:** user lập bảng chân trị / sơ đồ trạng thái trước → Claude viết RTL + testbench tự kiểm
+    (đáp án theo đề hoặc mô hình tham chiếu viết khác cách mạch, không chép biểu thức của mạch) → user chạy trên Mac →
+    user trả lời câu tự kiểm → commit. Mặc định **từng khối một** (Thầy: hiểu rõ rồi mới qua bài mới). Ngoại lệ 27/11:
+    user chọn làm dồn Bài 2–10 vì NCKH. Mỗi testbench mới phải qua kiểm đột biến (`tools/kiem_dot_bien.py`).
+14. **NCKH:** bám thuyết minh Thầy soạn, **không tự đổi phạm vi**; mọi số tài nguyên phải đo bằng công cụ hoặc tính bằng
+    script, ghi rõ chỗ nào là ước lượng. Không lưu CCCD/số điện thoại vào repo.
 
 ## Ràng buộc học thuật
-- Nộp tiến độ thứ Tư hàng tuần. Không có tiến độ → bị loại khỏi nhóm.
+- Nộp tiến độ thứ Tư hàng tuần (luật đợt 1; đợt 2 chưa có lịch cố định). Không có tiến độ → bị loại khỏi nhóm.
 - Report và slide làm cá nhân.
 - Commit GitHub mỗi buổi làm.
 - Gặp Thầy thì mang phần mình bí, đừng hỏi lại cái đã tự giải quyết được với AI.

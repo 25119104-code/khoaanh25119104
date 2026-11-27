@@ -1,0 +1,67 @@
+// so-do-khoi.dot — Đề tài 5: mạch chung (bản nháp để trao đổi với Thầy)
+// Sinh hình: dot -Tpng -Gdpi=150 so-do-khoi.dot -o so-do-khoi.png ; dot -Tsvg so-do-khoi.dot -o so-do-khoi.svg
+digraph de_tai_5 {
+  rankdir=TB;
+  nodesep=0.35; ranksep=0.45;
+  newrank=true;
+  fontname="DejaVu Sans"; fontsize=12;
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#555555"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#555555"];
+  label="Đề tài 5 — Bộ mô tả lớp CNN (context) trên FPGA: mạch chung (nháp 28/11/2026)\nXanh dương = đường điều khiển, xanh lá = đường dữ liệu, ĐTx = đề tài số x trong 9 đề tài của nhóm";
+  labelloc=t;
+
+  subgraph cluster_pc {
+    label="PC (Python) hoặc testbench"; style="rounded,dashed"; color="#888888";
+    py   [label="Sinh context\n(8 từ × 16 bit)\n+ dữ liệu, trọng số", fillcolor="#f2f2f2"];
+    ref  [label="Mô hình tham chiếu\n(so từng bit)", fillcolor="#f2f2f2"];
+  }
+
+  subgraph cluster_fpga {
+    label="FPGA GW1NZ-1 (Tang Nano 1K): 1.152 LUT4 · 864 FF · 4 BSRAM · không có DSP · 27 MHz"; style="rounded"; color="#333333";
+
+    uart [label="Cổng nạp\nUART RX/TX\nĐT1", fillcolor="#eeeeee"];
+    lenh [label="Bộ giải lệnh host\nGHI_CTX · GHI_MEM\nCHAY(khe) · DOC", fillcolor="#e8f0fb"];
+
+    subgraph cluster_ctrl {
+      label="Mặt phẳng điều khiển (trọng tâm đề tài 5)"; style="rounded,filled"; fillcolor="#f3f7fd"; color="#3b73b9";
+      ctxmem [label="Bộ nhớ context\n2 khe: A, B\n(16 byte / khe)", fillcolor="#dbe8f8"];
+      kiem   [label="Kiểm + giải mã context\nE1 MAGIC · E2 checksum · E3 OP\nE4 mã K/S · E5 giới hạn · E6 kích thước ra\nE7 tràn bộ nhớ · E8 chồng vùng", fillcolor="#dbe8f8"];
+      cfg    [label="Thanh ghi cấu hình\nđang chạy (chốt khi CHẠY)\nK, S, P, IC, OC, H, W\n4 địa chỉ gốc, SHIFT", fillcolor="#dbe8f8"];
+      fsm    [label="FSM điều khiển\nRỖI → NẠP → KIỂM → CHẠY\n→ XONG | LỖI", fillcolor="#c7dbf5"];
+      agu    [label="Khối sinh địa chỉ (AGU)\nbộ đếm lồng oc, oy, ox, ic, ky, kx\ncộng dồn bước nhảy, không dùng phép nhân\nphát hiện ô đệm (padding)", fillcolor="#c7dbf5"];
+    }
+
+    subgraph cluster_data {
+      label="Mặt phẳng dữ liệu (giữ đơn giản)"; style="rounded,filled"; fillcolor="#f3faf3"; color="#3a9a4a";
+      mem  [label="BSRAM 8 KB (4 × 2.048 byte)\nvùng IN · W · B · OUT\nđặt theo địa chỉ trong context\nĐT3", fillcolor="#d9f0dc"];
+      mac  [label="Datapath tích chập\n1 bộ MAC int8 → acc 24 bit\nbias → requantize (dịch + kẹp) → ReLU\nĐT4 · ĐT6 · ĐT7", fillcolor="#d9f0dc"];
+    }
+
+    perf [label="Bộ đếm chu kỳ\n+ trạng thái, mã lỗi\n→ LED / đọc về PC", fillcolor="#eeeeee"];
+  }
+
+  { rank=same; py; ref; }
+  { rank=same; uart; lenh; perf; }
+  { rank=same; ctxmem; kiem; cfg; }
+  { rank=same; fsm; agu; }
+  { rank=same; mem; mac; }
+  py   -> uart  [label="context, dữ liệu"];
+  uart -> lenh;
+  lenh -> ctxmem [label="GHI_CTX", color="#3b73b9", fontcolor="#3b73b9"];
+  lenh -> mem    [label="GHI_MEM", color="#3a9a4a", fontcolor="#3a9a4a"];
+  lenh -> fsm    [label="CHAY(khe)", color="#3b73b9", fontcolor="#3b73b9"];
+  ctxmem -> kiem [color="#3b73b9"];
+  kiem -> cfg    [label="hợp lệ", color="#3b73b9", fontcolor="#3b73b9"];
+  kiem -> fsm    [label="mã lỗi", color="#c0392b", fontcolor="#c0392b"];
+  cfg -> fsm     [color="#3b73b9"];
+  cfg -> agu     [color="#3b73b9"];
+  fsm -> agu     [label="bắt đầu / dừng", color="#3b73b9", fontcolor="#3b73b9"];
+  agu -> mem     [label="địa chỉ đọc/ghi", color="#3b73b9", fontcolor="#3b73b9"];
+  mem -> mac     [label="pixel, trọng số, bias", color="#3a9a4a", fontcolor="#3a9a4a"];
+  mac -> mem     [label="ghi OUT", color="#3a9a4a", fontcolor="#3a9a4a"];
+  cfg -> mac     [label="SHIFT, ReLU", color="#3b73b9", fontcolor="#3b73b9"];
+  fsm -> perf    [color="#3b73b9"];
+  perf -> uart   [label="trạng thái, số chu kỳ"];
+  mem -> uart    [label="DOC: đọc kết quả", color="#3a9a4a", fontcolor="#3a9a4a", constraint=false];
+  uart -> ref    [label="kết quả về PC", constraint=false];
+}

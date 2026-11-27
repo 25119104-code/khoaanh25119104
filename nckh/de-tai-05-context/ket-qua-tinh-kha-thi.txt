@@ -1,0 +1,73 @@
+Bộ nhớ: 4 khối BSRAM × 2048 byte = 8192 byte; clock 27 MHz
+Định dạng context v0: 8 từ × 16 bit = 16 byte
+
+### Context A (lớp 1)
+IC=1 OC=4 H×W=8×8 K=3 S=1 P=1  →  đầu ra 4×8×8 = 256 điểm
+  vùng IN  0x0000 – 0x003f  (64 byte)
+  vùng W   0x0040 – 0x0063  (36 byte)
+  vùng B   0x0070 – 0x007f  (16 byte)
+  vùng OUT 0x0100 – 0x01ff  (256 byte)
+  tổng 372 byte = 4.5% của 8192 byte BSRAM
+  MAC = 2304
+  ước lượng: 1 MAC song song 3840 chu kỳ = 142.2 µs; MAC dịch-cộng 22272 chu kỳ = 824.9 µs (ở 27 MHz)
+  mã hoá 8 từ: C04C 0104 0808 0000 0040 0070 0100 3880
+  kiểm: OK — hợp lệ, đầu ra 4×8×8
+  nạp context qua UART 115200 baud: 1.39 ms; nạp dữ liệu cần thiết (116 byte): 10.1 ms
+
+### Context B (lớp 2)
+IC=4 OC=4 H×W=8×8 K=3 S=2 P=1  →  đầu ra 4×4×4 = 64 điểm
+  vùng IN  0x0100 – 0x01ff  (256 byte)
+  vùng W   0x0200 – 0x028f  (144 byte)
+  vùng B   0x02a0 – 0x02af  (16 byte)
+  vùng OUT 0x0300 – 0x033f  (64 byte)
+  tổng 480 byte = 5.9% của 8192 byte BSRAM
+  MAC = 2304
+  ước lượng: 1 MAC song song 2688 chu kỳ = 99.6 µs; MAC dịch-cộng 21120 chu kỳ = 782.2 µs (ở 27 MHz)
+  mã hoá 8 từ: C05E 0404 0808 0100 0200 02A0 0300 407C
+  kiểm: OK — hợp lệ, đầu ra 4×4×4
+  nạp context qua UART 115200 baud: 1.39 ms; nạp dữ liệu cần thiết (160 byte): 13.9 ms
+
+A và B cùng nằm trong bộ nhớ: dùng tới địa chỉ 0x033f (10.2% bộ nhớ). IN của B = OUT của A (0x0100).
+
+### Context C (conv1 SmallCNN)
+IC=1 OC=8 H×W=28×28 K=3 S=1 P=1  →  đầu ra 8×28×28 = 6272 điểm
+  vùng IN  0x0000 – 0x030f  (784 byte)
+  vùng W   0x0310 – 0x0357  (72 byte)
+  vùng B   0x0360 – 0x037f  (32 byte)
+  vùng OUT 0x0380 – 0x1bff  (6272 byte)
+  tổng 7160 byte = 87.4% của 8192 byte BSRAM
+  MAC = 56448
+  ước lượng: 1 MAC song song 94080 chu kỳ = 3484.4 µs; MAC dịch-cộng 545664 chu kỳ = 20209.8 µs (ở 27 MHz)
+  mã hoá 8 từ: C04E 0108 1C1C 0000 0310 0360 0380 0074
+  kiểm: OK — hợp lệ, đầu ra 8×28×28
+  nạp context qua UART 115200 baud: 1.39 ms; nạp dữ liệu cần thiết (888 byte): 77.1 ms
+
+### Context lỗi (mỗi cái sai đúng một chỗ)
+  L1 K = 5                     → E4: mã K hoặc S nằm trong vùng dự trữ
+  L2 S = 3                     → E4: mã K hoặc S nằm trong vùng dự trữ
+  L3 H = 0                     → E5: IC/OC/H/W bằng 0 hoặc vượt giới hạn phần cứng
+  L4 OUT chồng lên IN          → E8: vùng OUT chồng lên vùng IN
+  L5 checksum sai              → E2: sai checksum (context bị hỏng khi nạp)
+  L6 C đặt chung bản đồ A/B    → E7: vùng OUT vượt bộ nhớ (0x0800 + 6272 > 8192)
+  L7 IC = 17 (vượt giới hạn)   → E5: IC/OC/H/W bằng 0 hoặc vượt giới hạn phần cứng
+  L8 MAGIC sai                 → E1: sai MAGIC/phiên bản
+  L9 OP = 1 (pool, chưa có)    → E3: loại lớp (OP) chưa hỗ trợ
+  L10 H = 2, P = 0 (H < K)     → E6: kích thước đầu ra ≤ 0
+  L11 SHIFT lật 1 bit khi nạp  → E2: sai checksum (context bị hỏng khi nạp)
+
+### Bề rộng accumulator (trường hợp xấu nhất: mọi tích cùng dấu, cực đại)
+  A                                      9 tích → tổng trong [-146304, 147456] → cần 19 bit có dấu
+  B                                     36 tích → tổng trong [-585216, 589824] → cần 21 bit có dấu
+  C                                      9 tích → tổng trong [-146304, 147456] → cần 19 bit có dấu
+  IC = 16, K = 3 (giới hạn phần cứng)  144 tích → tổng trong [-2340864, 2359296] → cần 23 bit có dấu
+  cộng bias 23 bit có dấu: [-6535168, 6553599] → cần 24 bit → chọn acc 24 bit
+  acc 20 bit của project MNIST đủ vì chặn trên tính từ trọng số THẬT; datapath dùng chung phải tính theo trường hợp xấu nhất (B đã cần 21 bit)
+
+### Ngân sách flip-flop chỉ để GIỮ context (864 FF trên chip)
+  2 context để nguyên trong thanh ghi: 2 × 128 = 256 FF = 30%
+  context để trong BSRAM, chỉ giải mã context đang chạy vào thanh ghi: khoảng 80 FF (ước lượng)
+
+### Đổi cấu hình bằng context so với tổng hợp lại
+  đọc 16 byte context có sẵn trong BSRAM: 16 chu kỳ = 0.59 µs
+  nạp 16 byte context qua UART: 1.39 ms
+  tổng hợp + đặt-đi dây + đóng gói lại 1 thiết kế MAC nhỏ: đo được 4,2–4,5 giây (3 lần, máy ảo, chưa tính nạp board)

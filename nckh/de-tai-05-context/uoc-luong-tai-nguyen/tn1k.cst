@@ -1,0 +1,5 @@
+// tn1k.cst — chân dùng cho phép ĐO TÀI NGUYÊN trên GW1NZ-LV1QN48C6/I5 (Tang Nano 1K)
+// Chỉ để công cụ đặt-đi dây chạy được; chưa đối chiếu với sơ đồ chân của board, chưa dùng để nạp thật.
+IO_LOC "clk" 47;
+IO_LOC "rst" 13;
+IO_LOC "led" 9;
