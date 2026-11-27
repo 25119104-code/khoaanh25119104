@@ -102,6 +102,30 @@ nên đổi nhanh nhất (10 ns).
 3. Bỏ dòng `#10;` trong vòng lặp thì chuyện gì xảy ra?
 4. Bảng mong đợi `8'b1110_1010`: bit nào ứng với A = 1, B = 0, C = 1?
 
+<details><summary>Đáp án (tự làm trước rồi mới mở)</summary>
+
+Mỗi ý dưới đây đã chạy thử bằng Icarus (sửa bản sao, không sửa file gốc).
+
+1. A, B, C được gán **trong khối `initial`** (gán thủ tục), nên phải là biến `reg`: giữ giá trị tới lần gán sau.
+   alarm do **đầu ra của DUT lái liên tục**, nên là `wire` (dây). `reg` ở đây **không** có nghĩa là flip-flop,
+   chỉ là "biến do testbench tự gán".
+   - Đổi A, B, C thành `wire` → lỗi `A is not a valid l-value`: không được gán thủ tục cho dây.
+   - Đổi alarm thành `reg` → theo chuẩn Verilog (`iverilog -g2005`) là lỗi *"Output port expression must support
+     continuous assignment"*. `chay.sh` dùng `-g2012` (SystemVerilog) nên vẫn chạy, vì SystemVerilog cho một biến
+     nhận đúng một nguồn lái. Vivado đọc file `.v` theo chuẩn Verilog, nên cứ viết `wire` cho đúng chuẩn.
+2. **Đúng.** Trong Verilog, `&` ưu tiên cao hơn `|` (thứ tự `&` > `^` > `|`), nên `A & B | C` được hiểu là
+   `(A & B) | C`, giống "nhân trước cộng sau" trong đại số Boole. Thử bỏ ngoặc: vẫn PASS 8/8.
+   Ngoặc **sai chỗ** `A & (B | C)` thì FAIL 2/8 (dòng 001 và 011: A = 0, C = 1 mà không báo động).
+   Vẫn nên giữ ngoặc để người đọc khỏi phải nhớ bảng ưu tiên.
+3. Thời gian không trôi giữa các lần gán: cả 8 vòng lặp chạy xong **tại t = 0**. Khối `initial` chạy một mạch không
+   dừng, nên `assign` của DUT chưa được tính lần nào. Kết quả: 8 dòng đều in `alarm = x`, **FAIL 8/8**, `$finish` ở
+   t = 0, waveform trống. Mô phỏng chạy theo sự kiện: đổi đầu vào xong phải chờ (`#10` hoặc `@(...)`) thì đầu ra mới
+   cập nhật. Bài 5 dùng cùng ý: đổi d ở cạnh xuống, đọc sau cạnh lên.
+4. {A, B, C} = 101₂ = 5 → **bit 5**, tức `MONG_DOI[5]`. Đếm **từ phải sang**, bắt đầu từ 0: `1110_1010` có
+   b7…b0 = 1 1 1 0 1 0 1 0, nên bit 5 = **1**, khớp bảng chân trị (C = 1 thì báo động). Đếm từ trái sang sẽ lấy
+   nhầm b2 (= 0).
+</details>
+
 ## Chạy lại
 
 ```bash

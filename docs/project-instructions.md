@@ -104,20 +104,24 @@ vào `sys.path` + `os.chdir` nên chạy ở đâu cũng được. Comment và c
 - ✅ `study/tra-cuu-smallcnn.xlsx` — tra cứu 1 điểm conv1/conv2/conv3/maxpool/fc + argmax bằng số thật,
   có số dòng trong file txt; khớp PyTorch. Dùng để tự kiểm bài tính tay.
 - Đợt 2 bắt đầu 01/11. Báo cáo 04/11: `reports/report-dot2-tuan01-20261104.md`.
-- **GitHub:** đồng bộ tới `f2a32b2` (tài liệu chép tay INT8, làm tròn `floor(x + 0,5)`). 27/11 có thêm 10 bài RTL,
-  `nckh/` và bản instructions này; lệnh commit đã đưa user tự chạy → kiểm lại bằng `git log` trước khi báo "đã đồng bộ".
+- ✅ **GitHub đồng bộ (27/11):** `52be6d4` (RTL Bài 2–10 + kiểm đột biến + kiểm latch) và `23856d2` (NCKH đề tài 5 +
+  instructions), đã push. Sau đó có thêm đáp án tự kiểm Bài 1 và bản instructions này (user tự commit).
+  `golden_c/golden_int8.c` có ghi chú học của user, chưa commit. Trước khi báo "đã đồng bộ" thì kiểm `git log`.
 - **Phần Vi mạch (IC):** ✅ **xong 10 bài nhập môn Verilog (27/11)**, chạy lại trên Mac ra PASS hết:
   Bài 1 8/8 · Bài 2 8/8 · Bài 3 72/72 · Bài 4 2.060/2.060 · Bài 5 308/308 · Bài 6 8/8 · Bài 7 85/85 · Bài 8 55/55 byte ·
   Bài 9 1.033/1.033 · Bài 10 bắt 4/4 đột biến. Kiểm testbench bằng đột biến: 14/14 lỗi bị bắt. 0 latch.
   Bài 2–10 làm dồn một lượt (user chọn, 27/11) vì cần dồn sức cho NCKH → **user còn phải tự đọc report, trả lời câu
-  tự kiểm từng bài** trước khi báo cáo Thầy. Đề chi tiết từng bài chọn theo tên bài (repo chưa có đề gốc của Thầy).
+  tự kiểm từng bài** trước khi báo cáo Thầy. Mục "Câu hỏi tự kiểm" (mục 7; Bài 10 là mục 6) của cả 10 bài đã có đáp
+  án, ẩn trong `<details>`; Bài 1 thêm đáp án 27/11, mọi ý đã chạy thử bằng Icarus. Đề chi tiết từng bài chọn theo
+  tên bài (repo chưa có đề gốc của Thầy).
 - **NCKH SV 2027 (đề tài 5, chủ nhiệm):** "Thiết kế và thử nghiệm bộ mô tả lớp CNN (context) trên FPGA", GVHD ThS. Huỳnh
   Hoàng Hà, thành viên Trần Xuân Minh, Nguyễn Thành Vinh. Thầy soạn thuyết minh; 25/11 Thầy bảo **giữ nguyên thuyết minh**,
   gặp để giải thích. 26/11 đã điền link đăng ký của Khoa (dòng 155). **Hồ sơ giấy + file thuyết minh nộp Khoa trước
   01/12.** Kit dự kiến Tang Nano 1K (GW1NZ-1: 1.152 LUT4, 864 FF, 4 BSRAM, **không có DSP**, chỉ USB-JTAG). Đo thật:
   1 MAC int8 = 393 LUT4 (34%), 9 MAC = 3.625 LUT4 (314%, không vừa). **Datapath dùng chung cần acc 24 bit**
   (IC ≤ 16: 144 tích cần 23 bit + bias); con số 20 bit của MNIST chỉ đúng với trọng số thật. Đề xuất hướng A
-  (thanh ghi cấu hình, 1 MAC, context A→B) rồi B (chuỗi context + nạp ngầm). Chi tiết: `nckh/de-tai-05-context/chuan-bi-gap-thay-20261128.md`.
+  (thanh ghi cấu hình, 1 MAC, context A→B) rồi B (chuỗi context + nạp ngầm). Chi tiết:
+  `nckh/de-tai-05-context/chuan-bi-gap-thay-20261128.md` (có bản sao trong Project, đọc bằng `project_read`).
 - **pidantuan.com:** Thầy dặn **"tăng point thôi, chưa tải"** → chỉ check-in, không đăng yêu cầu tải.
 - 09/11 Thầy nhắn (cả nhóm): chuyển INT8 bằng PTQ rồi QAT + PPTX ý nghĩa và kết quả + đồng bộ GitHub → **đã có đủ**
   (slide nộp: `docs/slide-quantization-tuan06.pptx`; slide 9–10 hơi cũ, user chọn không làm PPTX mới, ôn bằng chép tay).
