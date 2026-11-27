@@ -1,0 +1,12 @@
+VCD info: dumpfile song.vcd opened for output.
+ a b cin | cout sum | mong đợi | kết quả
+ 0 0  0  |  0    0  |   0  0   | PASS
+ 0 0  1  |  0    1  |   0  1   | PASS
+ 0 1  0  |  0    1  |   0  1   | PASS
+ 0 1  1  |  1    0  |   1  0   | PASS
+ 1 0  0  |  0    1  |   0  1   | PASS
+ 1 0  1  |  1    0  |   1  0   | PASS
+ 1 1  0  |  1    0  |   1  0   | PASS
+ 1 1  1  |  1    1  |   1  1   | PASS
+KẾT QUẢ: PASS 8/8 tổ hợp
+tb_full_adder.v:47: $finish called at 80000 (1ps)

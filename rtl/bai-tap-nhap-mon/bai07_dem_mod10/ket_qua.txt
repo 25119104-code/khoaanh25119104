@@ -1,0 +1,9 @@
+VCD info: dumpfile song.vcd opened for output.
+== (a) Đếm modulo-10 ==
+1 2 3 4 5 6 7 8 9 0 1 2 2(giữ) 2(giữ) 2(giữ) 3 ...
+  37 chu kỳ có en → quay vòng 3 lần, q cuối = 7 (mong đợi 3 lần, 7)
+== (b) Chia xung (đo sau 50 chu kỳ clk) ==
+  N=10: 4 tick, khoảng cách sai 0 lần; clk_out chu kỳ 10, mức 1 5 (mong đợi 10, 5)
+  N=4 : 12 tick, khoảng cách sai 0 lần; clk_out chu kỳ 4 (mong đợi 4)
+KẾT QUẢ: PASS 85/85 kiểm tra
+tb_dem_mod10.v:105: $finish called at 500000 (1ps)

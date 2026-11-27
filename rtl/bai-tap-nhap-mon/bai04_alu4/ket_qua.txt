@@ -1,0 +1,17 @@
+VCD info: dumpfile song.vcd opened for output.
+== 1. Ca biên ==
+   ADD a= 3 b= 4 -> y= 7 c=0 z=0  PASS
+   ADD a=15 b= 1 -> y= 0 c=1 z=1  PASS
+   ADD a=15 b=15 -> y=14 c=1 z=0  PASS
+   SUB a= 7 b= 7 -> y= 0 c=0 z=1  PASS
+   SUB a= 0 b= 1 -> y=15 c=1 z=0  PASS
+   SUB a= 9 b= 3 -> y= 6 c=0 z=0  PASS
+   AND a=12 b=10 -> y= 8 c=0 z=0  PASS
+    OR a=12 b=10 -> y=14 c=0 z=0  PASS
+   XOR a=12 b=10 -> y= 6 c=0 z=0  PASS
+   NOT a=12 b= 0 -> y= 3 c=0 z=0  PASS
+   SHL a= 9 b= 0 -> y= 2 c=1 z=0  PASS
+   SHR a= 9 b= 0 -> y= 4 c=1 z=0  PASS
+== 2. Vét cạn 2.048 tổ hợp ==
+KẾT QUẢ: PASS 2060/2060 phép thử
+tb_alu4.v:102: $finish called at 10300000 (1ps)

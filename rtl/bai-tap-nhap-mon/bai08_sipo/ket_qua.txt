@@ -1,0 +1,11 @@
+VCD info: dumpfile song.vcd opened for output.
+== 1. Byte mẫu, gửi liền ==
+  byte 1: gửi a5 (10100101) -> q=a5  PASS
+  byte 2: gửi 3c (00111100) -> q=3c  PASS
+  byte 3: gửi ff (11111111) -> q=ff  PASS
+  byte 4: gửi 00 (00000000) -> q=00  PASS
+== 2. Byte 96, nghỉ 3 chu kỳ giữa bit 4 và bit 3 ==
+  byte 5: gửi 96 (10010110) -> q=96  PASS
+== 3. 50 byte ngẫu nhiên, nghỉ ngẫu nhiên ==
+KẾT QUẢ: PASS 55/55 byte, valid bật đúng 55 lần
+tb_sipo8.v:90: $finish called at 10570000 (1ps)

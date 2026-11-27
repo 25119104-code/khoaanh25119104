@@ -1,0 +1,14 @@
+VCD info: dumpfile song.vcd opened for output.
+  t=16 ns, nạp 9 -> q_sync=9 q_async=9  PASS
+== 1. rst lên giữa chu kỳ ==
+  t=23 ns, 1 ns sau khi rst lên -> q_sync=9 q_async=0  PASS
+  t=26 ns, sau cạnh lên kế tiếp -> q_sync=0 q_async=0  PASS
+== 2. Nhả rst ==
+  t=33 ns, vừa nhả, chưa có cạnh -> q_sync=0 q_async=0  PASS
+  t=36 ns, cạnh lên đầu tiên sau nhả -> q_sync=6 q_async=6  PASS
+== 3. Xung rst ngắn 3 ns giữa hai cạnh ==
+  t=39 ns, trong xung -> q_sync=6 q_async=0  PASS
+  t=42 ns, xung vừa hết -> q_sync=6 q_async=0  PASS
+  t=46 ns, cạnh lên sau xung -> q_sync=6 q_async=6  PASS
+KẾT QUẢ: PASS 8/8 kiểm tra
+tb_reset_ff.v:75: $finish called at 56000 (1ps)

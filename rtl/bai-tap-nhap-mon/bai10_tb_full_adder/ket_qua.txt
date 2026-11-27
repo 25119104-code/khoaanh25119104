@@ -1,0 +1,20 @@
+VCD info: dumpfile song.vcd opened for output.
+== 1. Vét cạn 8 tổ hợp (cột = {cout,sum} của từng mạch) ==
+  0+0+0 = 0 | đúng: 00 | đb1: 00 đb2: 00 đb3: 00 đb4: z0
+  0+0+1 = 1 | đúng: 01 | đb1: 01 đb2: 00 đb3: 11 đb4: z1
+  0+1+0 = 1 | đúng: 01 | đb1: 01 đb2: 01 đb3: 11 đb4: z1
+  0+1+1 = 2 | đúng: 10 | đb1: 00 đb2: 11 đb3: 10 đb4: z0
+  1+0+0 = 1 | đúng: 01 | đb1: 01 đb2: 01 đb3: 11 đb4: z1
+  1+0+1 = 2 | đúng: 10 | đb1: 00 đb2: 11 đb3: 10 đb4: z0
+  1+1+0 = 2 | đúng: 10 | đb1: 10 đb2: 10 đb3: 10 đb4: z0
+  1+1+1 = 3 | đúng: 11 | đb1: 11 đb2: 10 đb3: 11 đb4: z1
+== 2. Ngẫu nhiên 1.000 lần (seed 2026) ==
+== 3. Giữ ổn định: đầu vào đứng yên 100 ns, đầu ra không được đổi ==
+== Tổng kết (1010 phép thử) ==
+  mạch đúng   : sai 0 lần -> PASS
+  đột biến 1 : sai 235 lần -> bị bắt (tốt)
+  đột biến 2 : sai 515 lần -> bị bắt (tốt)
+  đột biến 3 : sai 389 lần -> bị bắt (tốt)
+  đột biến 4 : sai 1009 lần -> bị bắt (tốt)
+KẾT QUẢ: PASS — mạch đúng qua hết, testbench bắt được 4/4 đột biến
+tb_full_adder_tu_kiem.v:90: $finish called at 10190000 (1ps)

@@ -1,0 +1,13 @@
+VCD info: dumpfile song.vcd opened for output.
+== 1. Kịch bản ==
+  t=16 ns rst=1 en=0 d=00 -> q=00  PASS
+  t=26 ns rst=0 en=1 d=a5 -> q=a5  PASS
+  t=36 ns rst=0 en=0 d=3c -> q=a5  PASS
+  t=46 ns rst=0 en=0 d=ff -> q=a5  PASS
+  t=56 ns rst=0 en=1 d=3c -> q=3c  PASS
+  d đổi 11→22→33 giữa chu kỳ -> q=33 (chỉ giá trị tại cạnh lên)  PASS
+  t=76 ns rst=1 en=1 d=77 -> q=00  PASS
+  t=86 ns rst=0 en=1 d=77 -> q=77  PASS
+== 2. Ngẫu nhiên 300 chu kỳ (seed 2026) ==
+KẾT QUẢ: PASS 308/308 chu kỳ
+tb_thanh_ghi8.v:82: $finish called at 3086000 (1ps)

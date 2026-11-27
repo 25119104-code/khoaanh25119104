@@ -1,0 +1,22 @@
+VCD info: dumpfile song.vcd opened for output.
+== 1. Chuỗi mẫu 1010110100101 ==
+  bit  1: x=1 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit  2: x=0 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit  3: x=1 | Mealy y=1 (trước cạnh) | Moore y=1 (sau cạnh)
+  bit  4: x=0 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit  5: x=1 | Mealy y=1 (trước cạnh) | Moore y=1 (sau cạnh)
+  bit  6: x=1 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit  7: x=0 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit  8: x=1 | Mealy y=1 (trước cạnh) | Moore y=1 (sau cạnh)
+  bit  9: x=0 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit 10: x=0 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit 11: x=1 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit 12: x=0 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+  bit 13: x=1 | Mealy y=1 (trước cạnh) | Moore y=1 (sau cạnh)
+  Moore đếm 4 lần, Mealy đếm 4 lần (đếm tay: 4)
+== Reset giữa chừng: gửi 1 0, reset, rồi gửi 1 → KHÔNG được báo ==
+  bit  1: x=1 | Mealy y=0 (trước cạnh) | Moore y=0 (sau cạnh)
+== 2. 500 bit ngẫu nhiên (seed 101) ==
+  tham chiếu 62 lần, Moore 62, Mealy 62
+KẾT QUẢ: PASS 1033/1033 kiểm tra
+tb_fsm_101.v:91: $finish called at 5216000 (1ps)
