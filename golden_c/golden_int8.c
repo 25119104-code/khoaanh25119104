@@ -53,8 +53,8 @@ typedef struct {
     int32_t zp_vao, zp_ra;     /* zero-point đầu vào, đầu ra */
     int32_t M0;                /* M = s_vào·s_w / s_ra ≈ M0 · 2^-shift, 0 < M0 < 2^31 */
     int     shift;
-} LopConv;
-
+} LopConv;                      // typedef struct {...} LopConv: Đặt tên gọi tắt LopConv cho kiểu đó, struct LopConv conv[3] - khi không có typedef, LopConv conv[3] - khi có typedef
+//48-56 là những gì ROM trên chip phải chứa cho một lớp. Khi sang RTL, mỗi trường ở đây sẽ thành một bộ nhớ hoặc một hằng số
 static LopConv conv[3] = {
     {.ten = "conv1", .IC = 1,  .OC = 8,  .H = 28, .W = 28},
     {.ten = "conv2", .IC = 8,  .OC = 16, .H = 14, .W = 14},
@@ -168,14 +168,14 @@ static void doc_tham_so(const char *thu_muc)
  * Python `>>` và Verilog `>>>` (trên tín hiệu signed) đều là dịch số học, khớp hàm này. */
 static int64_t dich_phai_so_hoc(int64_t x, int n)
 {
-    if (x >= 0) return x >> n;
-    return -((-x - 1) >> n) - 1;
+    if (x >= 0) return x >> n; // số dương: >> của C luôn đúng
+    return -((-x - 1) >> n) - 1; // số âm: tự tính floor, không phó mặc trình biên dịch
 }
 
 /* Requantize int32 → int8:  q = kẹp(((acc·M0 + 2^(shift−1)) >> shift) + zp_ra, −128, 127)
  * Cộng 2^(shift−1) rồi mới dịch = làm tròn nửa lên, giống floor(x + 0,5) ở Python.
  * acc·M0 phải tính bằng 64 bit: acc cỡ 19 bit nhân M0 31 bit ra cỡ 50 bit, tràn int32. */
-static int8_t requantize(int32_t acc, const LopConv *L)
+static int8_t requantize(int32_t acc, const LopConv *L) // *L = "struct mà L trỏ tới"
 {
     int64_t t = (int64_t)acc * L->M0 + ((int64_t)1 << (L->shift - 1));
     int64_t q = dich_phai_so_hoc(t, L->shift) + L->zp_ra;
